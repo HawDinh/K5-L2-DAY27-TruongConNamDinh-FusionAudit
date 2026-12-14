@@ -47,6 +47,13 @@ Sequence 01 cam03 từ f8: cả xe đỗ và xe chạy lệch (P1: T2 f8 15,79 p
 - P1: giữ nguyên 5 dòng `minh_audit.csv`.
 - P3: giữ nguyên nội dung 5 dòng PHIEU.csv được gửi, lưu thành `vu_audit.csv`; cột correct được giữ trong phiếu nguồn.
 - P2 ghi 11 mẫu ban đầu trong PHIEU.csv. AI kiểm chéo đúng những ảnh này qua API CVAT local, Job 2 và 3. Hình chiếu dùng cuboid từ CVAT và calibration của từng frame. Đã chạy lại van_evidence.py để kiểm van_measure.csv. Ảnh thực hành không đưa vào Git.
-- `audit_log.csv` dùng đúng 7 cột mẫu, nhập các phiếu một lần: 01=5, 02=3, 03=8, 04=5; tổng **21/30**, còn **9**. Mỗi track tối đa 3 lượt, mỗi sequence tối đa 10. 11 tuple ảnh P2 đều khác nhau. Toàn nhật ký có 20 tuple ảnh khác nhau: P1 ghi hai track T2/T7 trên cùng ảnh 01/f8/cam03; giữ đủ 5 dòng phiếu Minh theo yêu cầu và dự trù bảo thủ 21 lượt (không tự cộng thêm lượt cho ảnh xem lại); ảnh dựng/chụp và dữ liệu gốc chỉ nằm ngoài Git hoặc trong `local/`.
+- `audit_log.csv` dùng đúng 7 cột mẫu, nhập các phiếu một lần: 01=5, 02=3, 03=8, 04=5; trước hold-out đã dùng **21/30**. Mỗi track tối đa 3 lượt, mỗi sequence tối đa 10. 11 tuple ảnh P2 đều khác nhau. Riêng 01–04 có 20 tuple ảnh khác nhau: P1 ghi hai track T2/T7 trên cùng ảnh 01/f8/cam03; giữ đủ 5 dòng phiếu Minh theo yêu cầu và dự trù bảo thủ 21 lượt (không tự cộng thêm lượt cho ảnh xem lại); ảnh dựng/chụp và dữ liệu gốc chỉ nằm ngoài Git hoặc trong `local/`.
 - Minh yêu cầu AI kiểm chéo ảnh thực hành của Văn. Với T2, kiểm thêm yaw trong annotation. Với T4/T6, kiểm vị trí hai tâm tại f11 và f12. Các phiếu nguồn giữ nguyên người phụ trách, không ghi nhận Văn trực tiếp thao tác CVAT.
-- Ngưỡng được khóa tại `lock-d27` trước khi chạy sequence 05. Ba cờ [hold-out](flags_holdout.csv) chưa được kiểm ảnh và được báo cáo riêng.
+
+## 6. Đối chiếu [sequence 05](flags_holdout.csv) sau khi khóa ngưỡng
+
+Nhóm xác nhận **3/3 cờ**, tương ứng **hai sự cố**. Trên cam01, từ f11 sang f12, sai số tâm của T2 đỗ tăng từ 2,55 lên 19,33 px và T7 chạy tăng từ 2,82 lên 10,87 px. Hình chiếu cả hai cùng lệch trái trong khi hộp còn chứa 372 và 382 điểm LiDAR. Đề xuất hiệu chuẩn lại cam01 từ f12 (SNS).
+
+Trên cam05, xe vàng xanh giữ vị trí gần như cố định nhưng đổi từ T3 sang T8. Trên cam03, xe tím dịch khoảng 0,65 m và đổi từ T8 sang T3. Đây là một lần tráo ID (LBL) tại f14–15. Đề xuất nối lại ID từ f15.
+
+AI hỗ trợ P1 lấy ảnh và cuboid từ CVAT Job 4, chiếu hộp lên ảnh rồi kiểm chéo tâm 3D và điểm LiDAR. Các mốc quan sát là f11, f12, f14 và f15. Khoảng cảnh báo lấy từ lần chạy duy nhất tại commit 6b4fd0e. Nhóm giữ nguyên tệp kết quả gốc, ghi xác nhận vào nhật ký và QC6. Tám lượt theo track trên sáu ảnh đưa tổng số lên **29/30**, còn một lượt.

@@ -20,3 +20,11 @@ sequence_04,10,5,cam05,P3,Đối chiếu lớp xe,Xác nhận đúng lớp Car (
 sequence_04,4,90,cam01,P3,Kiểm điểm đầu track,Cuboid xuất hiện tại f4 (#11 trên CVAT) không có điểm LiDAR và không có xe thật (box ma)
 sequence_04,8,90,cam01,P3,Loại trừ che khuất,Track 7 tiến lên gần vùng che khuất nhưng xác nhận vị trí T90 vẫn là box ma trống trơn
 sequence_04,11,90,cam01,P3,Kiểm điểm cuối track,Kết thúc tại f11 với 0 điểm LiDAR và không có vật thể thật (lỗi MDL/LBL)
+sequence_05,11,2,cam01,P1,Mốc xe đỗ trước khi lệch,"[AI kiểm qua CVAT Job 4] Hộp bám xe cam. Sai số 2,55 px, 365 điểm."
+sequence_05,12,2,cam01,P1,Kiểm xe đỗ tại bước nhảy,"[AI kiểm qua CVAT Job 4] Hộp lệch trái xe cam. Sai số 19,33 px, 372 điểm."
+sequence_05,11,7,cam01,P1,Mốc xe chạy trước khi lệch,"[AI kiểm qua CVAT Job 4] Hộp bám xe xanh. Sai số 2,82 px, 364 điểm."
+sequence_05,12,7,cam01,P1,Kiểm xe chạy tại bước nhảy,"[AI kiểm qua CVAT Job 4] Hộp lệch trái xe xanh. Sai số 10,87 px, 382 điểm."
+sequence_05,14,3,cam05,P1,Định vị T3 trước bước nhảy,"[AI kiểm qua CVAT Job 4] Xe vàng xanh ở (18,911 m, −6,073 m). Sai số 0,96 px, 385 điểm."
+sequence_05,15,8,cam05,P1,Đối chiếu cùng xe ở frame sau,"[AI kiểm qua CVAT Job 4] Xe vàng xanh mang T8 tại (18,884 m, −6,047 m). Sai số 1,06 px, 367 điểm."
+sequence_05,14,8,cam03,P1,Định vị T8 trước bước nhảy,"[AI kiểm qua CVAT Job 4] Xe tím ở (14,280 m, 1,791 m). Sai số 0,67 px, 387 điểm."
+sequence_05,15,3,cam03,P1,Đối chiếu ID mới của xe tím,"[AI kiểm qua CVAT Job 4] Xe tím mang T3 tại (13,626 m, 1,772 m). Sai số 3,47 px, 382 điểm."

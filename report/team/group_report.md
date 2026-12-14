@@ -19,13 +19,13 @@ Giữ bộ ngưỡng ở [thresholds.yaml](../../ket-qua/thresholds.yaml): calib
 
 [Bảng kiểm](../../ket-qua/check_report.md) ghi nhận 8/8 cờ đúng trong mẫu. T4 và T6 là hai cờ cho một sự kiện. Không có nhãn chuẩn để tính recall. Nhóm giữ riêng nghi vấn chồng lấn ngoài bộ luật.
 
-Đã ghép 5 lượt Minh, 11 lượt Văn và 5 lượt Vũ vào [audit_log.csv](../../ket-qua/audit_log.csv), tổng **21/30 lượt**, còn **9**. Phân bổ 01/02/03/04 = 5/3/8/5; không track nào quá 3, không sequence nào quá 10. Có 20 tuple ảnh khác nhau vì P1 ghi hai track trên cùng ảnh 01/f8/cam03; giữ 21 dòng nguồn và dự trù quỹ bảo thủ 21 lượt. Phiếu bàn giao của Văn: [PHIEU.csv](../../ket-qua/PHIEU.csv). Phiếu Vũ lưu riêng tại [vu_audit.csv](../../ket-qua/vu_audit.csv).
+Đã ghép 5 lượt Minh, 11 lượt Văn và 5 lượt Vũ vào [audit_log.csv](../../ket-qua/audit_log.csv), tổng **21/30 lượt trước hold-out**. Phân bổ 01/02/03/04 = 5/3/8/5; không track nào quá 3, không sequence nào quá 10. Có 20 tuple ảnh khác nhau vì P1 ghi hai track trên cùng ảnh 01/f8/cam03; giữ 21 dòng nguồn và dự trù quỹ bảo thủ 21 lượt. Phiếu bàn giao của Văn: [PHIEU.csv](../../ket-qua/PHIEU.csv). Phiếu Vũ lưu riêng tại [vu_audit.csv](../../ket-qua/vu_audit.csv).
 
 ## 3. Kiểm chứng và bàn giao
 
 Văn kiểm 11 mẫu offline. Theo yêu cầu của Minh, AI kiểm chéo ảnh và cuboid qua CVAT local trên đúng 11 mẫu đó. Kết quả đo lại khớp van_measure.csv. Ảnh bị che một phần nên nhóm kiểm thêm vị trí hai tâm và góc yaw trong nhãn 3D. T2 đổi hướng 180° rồi quay lại, dù hình chiếu hộp đối xứng không thể hiện đầu xe.
 
-[QC theo camera](../../ket-qua/qc6.csv) và [quyết định theo track](../../ket-qua/decision.md) ghi điều kiện kiểm lại. Mỗi cờ được tính một lần. Slide của Vũ là bản trước khi tổng hợp phần Văn, cần cập nhật thêm kết quả 02–03 và 05.
+[QC theo camera](../../ket-qua/qc6.csv) và [quyết định theo track](../../ket-qua/decision.md) ghi điều kiện kiểm lại. Mỗi cờ được tính một lần. [Bản trình bày](../../ket-qua/present.pdf) tổng hợp cả năm sequence.
 
 ## 4. Sequence 05
 
@@ -37,4 +37,8 @@ Ngày 14/12/2026, nhóm chạy hold-out đúng một lần sau khi đẩy tag `l
 | T3 | 14–15 | implied_speed | 95 m/s | 50 m/s |
 | T8 | 14–15 | implied_speed | 91 m/s | 50 m/s |
 
-Hai track cùng vượt ngưỡng ở một bước thời gian nên cần kiểm tra khả năng tráo ID. Chưa kiểm ảnh sequence 05. Cả ba cờ đều để trống checked và correct, không cộng vào precision của sequence 01–04.
+Nhóm xác nhận **3/3 cờ**, tương ứng **hai sự cố**. Trên cam01, từ f11 sang f12, sai số tâm của T2 đỗ tăng từ 2,55 lên 19,33 px và T7 chạy tăng từ 2,82 lên 10,87 px. Hình chiếu cả hai cùng lệch trái trong khi hộp còn chứa 372 và 382 điểm LiDAR. Đề xuất hiệu chuẩn lại cam01 từ f12 (SNS).
+
+Trên cam05, xe vàng xanh giữ vị trí gần như cố định nhưng đổi từ T3 sang T8. Trên cam03, xe tím dịch khoảng 0,65 m và đổi từ T8 sang T3. Đây là một lần tráo ID (LBL) tại f14–15. Đề xuất nối lại ID từ f15.
+
+AI hỗ trợ P1 lấy ảnh và cuboid từ CVAT Job 4, chiếu hộp lên ảnh rồi kiểm chéo tâm 3D và điểm LiDAR. Các mốc quan sát là f11, f12, f14 và f15. Khoảng cảnh báo lấy từ lần chạy duy nhất tại commit 6b4fd0e. Nhóm giữ nguyên tệp kết quả gốc, ghi xác nhận vào nhật ký và QC6. Tám lượt theo track trên sáu ảnh đưa tổng số lên **29/30**, còn một lượt.

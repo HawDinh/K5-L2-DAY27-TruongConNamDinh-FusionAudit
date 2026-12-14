@@ -11,3 +11,6 @@ sequence_03,cam05,,co,1,0,PRC,Rework,Đối chiếu timestamp f0–9 và đo l�
 sequence_04,cam01,,khong,1,0,MDL,Rework,Loại T90 f4–11 sau khi xác nhận không có xe. T5 được tính ở cam05.
 sequence_04,cam03,,chua_kiem,0,0,,Hold,Kiểm ảnh sau sửa T5 và T90. Chưa có lượt cam03 trong phiếu P3.
 sequence_04,cam05,,khong,1,0,LBL,Rework,"Chỉnh chiều dài T5 theo điểm LiDAR, kiểm trong khoảng 3–6 m. Rà riêng T8/T10 ở f10."
+sequence_05,cam01,12,khong,1,0,SNS,Rework,"Hiệu chuẩn lại cam01 f12–19. Kiểm xe đỗ T2 và xe chạy T7, yêu cầu góc lệch dưới 0,5°."
+sequence_05,cam03,,khong,1,0,LBL,Rework,Nối lại ID xe tím từ f15 theo T8 ở f14. T3 nhảy 95 m/s. Kiểm liên tục và tốc độ bước ≤ 50 m/s.
+sequence_05,cam05,,khong,1,0,LBL,Rework,Nối lại ID xe vàng xanh từ f15 theo T3 ở f14. T8 nhảy 91 m/s. Kiểm cùng xe tím và yêu cầu tốc độ bước ≤ 50 m/s.

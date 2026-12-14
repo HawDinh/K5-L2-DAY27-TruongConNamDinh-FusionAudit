@@ -1,6 +1,6 @@
-# Quyết định kiểm định · Sequence 01–04
+# Quyết định kiểm định · Sequence 01–05
 
-Mỗi cờ được tính một lần theo camera đối chiếu trong qc6.csv. Quyết định sửa nhãn chỉ áp dụng cho track và đoạn nêu dưới đây. Các cặp chồng hình nằm ngoài tám cờ tự động.
+Mỗi cờ được tính một lần theo camera đối chiếu trong qc6.csv. Quyết định sửa nhãn chỉ áp dụng cho track và đoạn nêu dưới đây. Các cặp chồng hình nằm ngoài các cờ tự động.
 
 | Phạm vi | Bằng chứng | Mã gốc | Quyết định | Điều kiện bàn giao |
 | --- | --- | --- | --- | --- |
@@ -16,3 +16,9 @@ Mỗi cờ được tính một lần theo camera đối chiếu trong qc6.csv. 
 | 04 T90 f4–11 | 0 điểm LiDAR, không có xe thật trên ảnh (box ma, dù T7 tiến lên che khuất một phần) (Vũ đã xác nhận `cam01`) | `MDL`/`LBL` | **Rework** | Xóa box ma T90 khỏi `sequence_04` |
 | 04 T8 và T10 | Tâm cách nhau khoảng 0,40 m dọc làn tại f10 | Chưa rõ | Hold | Rà dấu hiệu chồng lấn trước khi quyết định tách hoặc gộp |
 | 04 cam03 | 0 lượt kiểm ảnh | Chưa kiểm | Hold | Đối chiếu sau khi sửa T5 và T90 |
+| 05 cam01 f12–19 | 0,75° vượt 0,5°. Qua f11–12, sai số T2 tăng từ 2,55 lên 19,33 px và T7 từ 2,82 lên 10,87 px. Cả hai cùng lệch trái. | SNS | Rework | Hiệu chuẩn lại từ f12, kiểm cả xe đỗ và xe chạy đến f19, yêu cầu góc lệch dưới 0,5°. |
+| 05 T3 và T8 qua f14–15 | T3 đạt 95 m/s và T8 đạt 91 m/s. Trên cam03 xe tím đổi từ T8 sang T3. Trên cam05 xe vàng xanh đổi từ T3 sang T8. | LBL | Rework | Nối lại từng ID từ f15 theo xe ở f14. Xác minh quỹ đạo liên tục và tốc độ bước ≤ 50 m/s. |
+
+## Phạm vi quyết định
+
+Trong 15 dòng QC có 10 Rework, 4 Hold và 1 Release. Hai dòng cam03 và cam05 của sequence 05 ghi nhận hai cờ của cùng một lần tráo ID. Chỉ sửa liên kết track ở đây. Lỗi hiệu chuẩn thuộc cam01. Các điều kiện trên dành cho bên sửa dữ liệu, nhóm giữ nguyên tập hold-out.
