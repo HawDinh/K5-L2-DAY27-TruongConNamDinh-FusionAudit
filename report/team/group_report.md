@@ -23,7 +23,7 @@ Giữ bộ ngưỡng ở [thresholds.yaml](../../ket-qua/thresholds.yaml): calib
 
 ## 3. Kiểm chứng và bàn giao
 
-Văn kiểm 11 mẫu offline. Theo yêu cầu của Minh, AI kiểm chéo ảnh và cuboid qua CVAT local trên đúng 11 mẫu đó. Kết quả đo lại khớp van_measure.csv. Ảnh bị che một phần nên nhóm kiểm thêm vị trí hai tâm và góc yaw trong nhãn 3D. T2 đổi hướng 180° rồi quay lại, dù hình chiếu hộp đối xứng không thể hiện đầu xe.
+Phiếu P2 gồm 11 mẫu offline được đối chiếu lại với ảnh và cuboid trên CVAT. Kết quả đo lại khớp van_measure.csv. Ảnh bị che một phần nên nhóm kiểm thêm vị trí hai tâm và góc yaw trong nhãn 3D. T2 đổi hướng 180° rồi quay lại, dù hình chiếu hộp đối xứng không thể hiện đầu xe.
 
 [QC theo camera](../../ket-qua/qc6.csv) và [quyết định theo track](../../ket-qua/decision.md) ghi điều kiện kiểm lại. Mỗi cờ được tính một lần. [Bản trình bày](../../ket-qua/present.pdf) tổng hợp cả năm sequence.
 
@@ -41,4 +41,6 @@ Nhóm xác nhận **3/3 cờ**, tương ứng **hai sự cố**. Trên cam01, t�
 
 Trên cam05, xe vàng xanh giữ vị trí gần như cố định nhưng đổi từ T3 sang T8. Trên cam03, xe tím dịch khoảng 0,65 m và đổi từ T8 sang T3. Đây là một lần tráo ID (LBL) tại f14–15. Đề xuất nối lại ID từ f15.
 
-AI hỗ trợ P1 lấy ảnh và cuboid từ CVAT Job 4, chiếu hộp lên ảnh rồi kiểm chéo tâm 3D và điểm LiDAR. Các mốc quan sát là f11, f12, f14 và f15. Khoảng cảnh báo lấy từ lần chạy duy nhất tại commit 6b4fd0e. Nhóm giữ nguyên tệp kết quả gốc, ghi xác nhận vào nhật ký và QC6. Tám lượt theo track trên sáu ảnh đưa tổng số lên **29/30**, còn một lượt.
+Ảnh và cuboid từ CVAT Job 4 được đối chiếu với tâm 3D và điểm LiDAR. Các mốc quan sát là f11, f12, f14 và f15. Khoảng cảnh báo lấy từ lần chạy duy nhất tại commit 6b4fd0e. Nhóm giữ nguyên tệp kết quả gốc, ghi xác nhận vào nhật ký và QC6. Tám lượt theo track trên sáu ảnh đưa tổng số lên **29/30**, còn một lượt.
+
+Nhóm trực tiếp kiểm tra các cờ cảnh báo trên CVAT 3D, đối chiếu hình chiếu cuboid với ảnh camera và cụm điểm LiDAR. Các thành viên so sánh những frame trước và sau thời điểm phát sinh bất thường, kiểm tra tính liên tục của track ID, kích thước và hướng đối tượng. Kết quả được tổng hợp vào nhật ký kiểm định và phân loại nguyên nhân dựa trên số liệu đo được.

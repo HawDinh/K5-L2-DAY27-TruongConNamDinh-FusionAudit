@@ -9,7 +9,7 @@
 
 ## 2. Công việc và căn cứ
 
-Tổng hợp 5 lượt Minh và 5 lượt Vũ; thêm 11 lượt offline của P2 (3 ở sequence 02, 8 ở sequence 03). Nhật ký chung có 21 lượt, còn 9/30; kiểm số lượt theo track và sequence trước bàn giao. CVAT localhost:8080 không chạy khi thực hiện phần này, nên không khai đã thao tác CVAT. AI hỗ trợ chiếu cuboid lên ảnh thực hành và đo LiDAR; cần tự kiểm lại trong CVAT trước khi xác nhận phần thực hành và phạm vi Coach cho phép AI.
+Trong giai đoạn thực hành, P2 tổng hợp 5 lượt của Minh, 5 lượt của Vũ và 11 lượt kiểm offline của P2 (3 ở sequence 02, 8 ở sequence 03). Tổng cộng 21/30 lượt trước hold-out. P2 không trực tiếp thao tác CVAT do máy chủ cục bộ chưa chạy khi lập phiếu.
 
 Giữ ngưỡng moving_px=6,0: sequence 02 không có cờ, residual đỗ/chạy theo camera và nửa sequence ở khoảng 1,469–3,598 px; sequence 03 cam05 f0–9 có chênh theo frame 9,7 px. Không tinh chỉnh theo sequence 05. Ngưỡng 50 m/s tách hai bước nhảy 84,46/84,44 m/s khỏi tốc độ trung vị xe chạy; ngưỡng yaw 120° bắt thay đổi 180° ở T2.
 

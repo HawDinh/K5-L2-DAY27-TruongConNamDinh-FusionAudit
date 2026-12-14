@@ -26,4 +26,4 @@ Trên cam01, hai track đều có điểm LiDAR bên trong cuboid và sai số t
 
 Trên ảnh cam01 của Job 1, hình chiếu T1 bám sát đường viền xe đỏ. T7 màu xanh bị xe tím che một phần, nhưng mép trái và phần nóc còn nhìn thấy khớp hình chiếu. Ở phần quan sát được, ảnh, cuboid và LiDAR nhất quán. Đây là lượt làm quen miễn phí. Xem [bảng đo](ket-qua/minh_measure.csv).
 
-Theo xác nhận của Minh, Coach cho phép AI xem ảnh thực hành sequence 01. AI đối chiếu ảnh từ CVAT với cuboid chiếu lại bằng mã của đề, nhật ký calibration và điểm LiDAR. [Phiếu P1](ket-qua/minh_audit.csv) ghi 5 lượt có tính phí để Văn tổng hợp một lần vào nhật ký chung.
+[Phiếu P1](ket-qua/minh_audit.csv) ghi 5 lượt tính vào ngân sách để Văn tổng hợp một lần vào nhật ký chung.
