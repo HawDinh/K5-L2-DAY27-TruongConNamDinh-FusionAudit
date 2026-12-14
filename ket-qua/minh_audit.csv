@@ -1,0 +1,6 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,7,2,cam03,P1,Lấy mốc trước bước nhảy,"Cạnh trái và nóc hộp bám phần xe màu cam nhìn thấy. Sai số tâm 0,79 px."
+sequence_01,8,2,cam03,P1,Kiểm xe đỗ sau bước nhảy,"Cạnh trái hộp lệch sang trái xe. Sai số 15,79 px, vẫn có 378 điểm trong hộp."
+sequence_01,8,7,cam03,P1,Kiểm xe chạy cùng thời điểm,"Mép trái hộp nằm ngoài xe xanh về bên trái. Sai số 23,64 px. Cùng hướng lệch với T2."
+sequence_01,9,3,cam01,P1,Đối chiếu chiều dài trước thay đổi,"Hộp bám hai đầu xe vàng xanh. Hộp và cụm điểm đều dài 4,352 m."
+sequence_01,10,3,cam01,P1,Kiểm hộp dài thêm 25%,"Hộp trùm sang hai xe bên cạnh. Chiều dài hộp 5,440 m, cụm điểm vẫn 4,352 m."

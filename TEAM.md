@@ -24,4 +24,6 @@ Trên cam01, hai track đều có điểm LiDAR bên trong cuboid và sai số t
 - Track 1 (xe đỗ) có tốc độ trung vị 0,58 m/s, 371 điểm LiDAR sau lọc mặt đường và sai số tâm 0,96 px.
 - Track 7 (xe chạy) có tốc độ trung vị 13,05 m/s, 380 điểm LiDAR sau lọc mặt đường và sai số tâm 0,78 px.
 
-[Phép đo của Minh](ket-qua/minh_measure.csv) đối chiếu số liệu. Minh còn cần xác nhận trực tiếp trên ảnh CVAT ở frame 0 xem đường viền cuboid có khớp với xe hay không. Lượt làm quen này không tính vào quỹ.
+Trên ảnh cam01 của Job 1, hình chiếu T1 bám sát đường viền xe đỏ. T7 màu xanh bị xe tím che một phần, nhưng mép trái và phần nóc còn nhìn thấy khớp hình chiếu. Ở phần quan sát được, ảnh, cuboid và LiDAR nhất quán. Đây là lượt làm quen miễn phí. Xem [bảng đo](ket-qua/minh_measure.csv).
+
+Theo xác nhận của Minh, Coach cho phép AI xem ảnh thực hành sequence 01. AI đối chiếu ảnh từ CVAT với cuboid chiếu lại bằng mã của đề, nhật ký calibration và điểm LiDAR. [Phiếu P1](ket-qua/minh_audit.csv) ghi 5 lượt có tính phí để Văn tổng hợp một lần vào nhật ký chung.

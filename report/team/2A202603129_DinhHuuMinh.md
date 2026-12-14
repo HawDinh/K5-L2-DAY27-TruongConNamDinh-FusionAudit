@@ -4,23 +4,22 @@
 
 - Họ tên: Đinh Hữu Minh
 - MSSV: 2A202603129
-- Email liên hệ chưa được cung cấp.
 - Bí danh & vai trò trong nhóm: P1 · CVAT 01 · T1, track_health, thresholds.yaml, flags, Git và hold-out
 
 ## 2. Phần việc của P1
 
-Phần đo tự động gồm 41 track trên 4 sequence. Bộ kiểm tra phát hiện lần lượt 2, 0, 4 và 2 cờ. Phần kiểm ảnh của Minh tập trung vào hai cờ ở sequence 01. Cả hai đang chờ kiểm chứng trực tiếp trên CVAT.
+Phần đo tự động gồm 41 track trên 4 sequence. Bộ kiểm tra phát hiện lần lượt 2, 0, 4 và 2 cờ. Phần kiểm ảnh của Minh tập trung vào hai cờ ở sequence 01. Đã xác nhận 2/2 cờ qua 5 lượt kiểm theo track, ngoài lượt làm quen ở frame 0.
 
 ### Chọn ngưỡng
 
 Tốc độ trung vị của nhóm xe đỗ nằm trong khoảng 0–0,75 m/s. Xe chạy chậm nhất đạt 6,77 m/s. Ngưỡng 1 m/s nằm trong khoảng trống giữa hai nhóm. Với kích thước, các hệ số biến thiên khác 0 lần lượt là 0,0208, 0,021 và 0,1111. Chọn size_cv = 0,05 để tách trường hợp cuối. Luật size_drift trong mã so mức thay đổi với 2 × size_cv, tức 10% so với trung vị ba frame đầu.
 
-### Hai cờ cần xác minh
+### Hai cờ đã xác nhận
 
 | Cờ | Quan sát từ số liệu | Kiểm tra trên CVAT |
 |---|---|---|
-| calib_step, cam03, frame 8–19 | Qua frame 7→8, sai số xe đỗ T2 tăng từ 0,79 lên 15,79 px. Xe chạy T7 tăng từ 3,03 lên 23,64 px. Trung vị camera tăng từ 2,97 lên 20,27 px. | So đường viền T2 trước và sau bước nhảy, đối chiếu T7 tại frame 8. |
-| size_drift, T3, frame 10–19 | Chiều dài tăng từ 4,352 lên 5,440 m, tương đương 25%. Số điểm LiDAR trong hộp giảm nhẹ từ 358 xuống 352. | So hai đầu xe với hộp trên cam01, frame 9 và 10. Kiểm tra hộp có trùm thêm nền hay không. |
+| calib_step, cam03, frame 8–19 | Qua frame 7→8, sai số xe đỗ T2 tăng từ 0,79 lên 15,79 px. Xe chạy T7 tăng từ 3,03 lên 23,64 px. Trung vị camera tăng từ 2,97 lên 20,27 px. | Ở f7, hộp T2 khớp với cạnh trái xe. Tại f8, hộp của cả T2 và T7 đều lệch sang trái. T2 vẫn chứa 378 điểm. Đề xuất Rework riêng cam03 từ f8 (SNS). |
+| size_drift, T3, frame 10–19 | Chiều dài tăng từ 4,352 lên 5,440 m, tương đương 25%. Số điểm LiDAR trong hộp giảm nhẹ từ 358 xuống 352. | Ở f9, hình chiếu bám hai đầu xe. Tại f10, hình chiếu trùm sang hai xe bên cạnh, trong khi cụm điểm vẫn dài 4,352 m. Đề xuất Rework T3 từ f10 (LBL). |
 
 ### Điều chỉnh giả thuyết
 
@@ -32,7 +31,9 @@ Nếu chỉ nhìn T7 ở frame 8, sai số 23,64 px có thể gợi ý lệch đ
 
 - [Ngưỡng và lý do](../../ket-qua/thresholds.yaml) và [hai cờ sequence 01](../../ket-qua/flags_01.csv).
 - [Bảng số đo](../../ket-qua/minh_measure.csv) có thể tái tạo bằng `python scripts/minh_measure.py` tại gốc repo. Mỗi sai số là khoảng cách tới tâm detection gần nhất, có thể ghép nhầm xe khi hai đối tượng ở sát nhau.
-- AI hỗ trợ phân tích mã và số liệu. Minh cần kiểm lại trên CVAT và chuyển quan sát cho Văn ghi nhật ký. Chưa dùng kết quả tự động để điền checked hoặc correct.
+- [Phiếu bàn giao P1](../../ket-qua/minh_audit.csv) ghi 5 lượt theo track. Precision trên mẫu sequence 01 là 1/1 cho calib_step và 1/1 cho size_drift. Khoảng lỗi do script xác định, ảnh chỉ được kiểm ở các mốc ghi trong phiếu.
+- Theo xác nhận của Minh về quyền xem ảnh thực hành, AI lấy ảnh và cuboid của Job 1 qua CVAT API, dùng day27_geometry.py chiếu 8 đỉnh lên ảnh rồi so với đường viền nhìn thấy. Đối chứng độc lập bằng bước quay ngoại tham số và độ dài cụm điểm LiDAR. Độ dài này là khoảng phân vị 1–99% dọc trục xe trong cửa sổ cố định ±3,3 m quanh tâm, sau lọc mặt đường và giới hạn theo chiều rộng, chiều cao hộp.
+- Kiểm sau sửa bằng cách đo lại cam03 ở frame 8–19 với ngưỡng 0,5° và kiểm T3 ở frame 10–19 với mức thay đổi kích thước tối đa 10% so với ba frame đầu. Giữ nguyên dữ liệu gốc để nhóm đối chiếu.
 - Chưa khóa ngưỡng và chưa chạy sequence 05.
 
 ## 4. Exit ticket
