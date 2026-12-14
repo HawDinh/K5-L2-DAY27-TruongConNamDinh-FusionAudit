@@ -1,9 +1,9 @@
 seq,kind,cam,track_id,frame_from,frame_to,rule,value,checked,correct,review_basis,status
-sequence_01,calib,cam03,,8,19,calib_step,1.10 deg,yes,yes,P1 CVAT: minh_audit.csv,Đã có trong flags gốc
-sequence_01,label,,3,10,19,size_drift,25% vs first frames,yes,yes,P1 CVAT: minh_audit.csv,Đã có trong flags gốc
-sequence_03,sync,cam05,,0,9,moving_only,moving-static 9.7 px,yes,yes,P2 offline: PHIEU.csv + van_measure.csv; CVAT pending,Đề nghị Minh duyệt và cập nhật flags gốc
-sequence_03,label,,2,6,9,yaw_flip,heading jump > threshold,yes,yes,P2 offline: PHIEU.csv + van_measure.csv; CVAT pending,Đề nghị Minh duyệt và cập nhật flags gốc
-sequence_03,label,,4,11,12,implied_speed,84 m/s,yes,yes,P2 offline: PHIEU.csv + van_measure.csv; CVAT pending,Đề nghị Minh duyệt và cập nhật flags gốc
-sequence_03,label,,6,11,12,implied_speed,84 m/s,yes,yes,P2 offline: PHIEU.csv + van_measure.csv; CVAT pending,Đề nghị Minh duyệt và cập nhật flags gốc
-sequence_04,label,,5,0,19,size_plausible,l=9.50 w=1.77 h=1.50,yes,yes,P3 CVAT: vu_audit.csv,Đề nghị Minh duyệt và cập nhật flags gốc
-sequence_04,support,,90,4,11,no_support,< 10 pts,yes,yes,P3 CVAT: vu_audit.csv,Đề nghị Minh duyệt và cập nhật flags gốc
+sequence_01,calib,cam03,,8,19,calib_step,1.10 deg,yes,yes,P1 CVAT Job 1,Đã đối chiếu và cập nhật flags
+sequence_01,label,,3,10,19,size_drift,25% vs first frames,yes,yes,P1 CVAT Job 1,Đã đối chiếu và cập nhật flags
+sequence_03,sync,cam05,,0,9,moving_only,moving-static 9.7 px,yes,yes,P2 PHIEU.csv + kiểm chéo CVAT Job 3 và van_measure.csv,Đã đối chiếu và cập nhật flags
+sequence_03,label,,2,6,9,yaw_flip,heading jump > threshold,yes,yes,P2 PHIEU.csv + kiểm chéo CVAT Job 3 và van_measure.csv,Đã đối chiếu và cập nhật flags
+sequence_03,label,,4,11,12,implied_speed,84 m/s,yes,yes,P2 PHIEU.csv + kiểm chéo CVAT Job 3 và van_measure.csv,Đã đối chiếu và cập nhật flags
+sequence_03,label,,6,11,12,implied_speed,84 m/s,yes,yes,P2 PHIEU.csv + kiểm chéo CVAT Job 3 và van_measure.csv,Đã đối chiếu và cập nhật flags
+sequence_04,label,,5,0,19,size_plausible,l=9.50 w=1.77 h=1.50,yes,yes,P3 CVAT vu_audit.csv,Đã đối chiếu và cập nhật flags
+sequence_04,support,,90,4,11,no_support,< 10 pts,yes,yes,P3 CVAT vu_audit.csv,Đã đối chiếu và cập nhật flags

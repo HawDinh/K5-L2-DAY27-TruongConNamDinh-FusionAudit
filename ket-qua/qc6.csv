@@ -1,13 +1,13 @@
 seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
-sequence_01,cam01,,ok,1,0,LBL,Rework,"Sửa cuboid T3 từ f10–19 (lỗi LBL tăng dài 25%), kiểm lại CV <= 0.05"
-sequence_01,cam03,8,calib_step,1,0,SNS,Rework,"Hiệu chỉnh calibration cam03 từ f8–19 (lệch 1.10 deg), đo lại < 0.5 deg"
-sequence_01,cam05,,ok,1,0,LBL,Rework,"Đối chiếu lại T3 f10–19 sau sửa trên cam05, kiểm CV <= 0.05"
-sequence_02,cam01,,chua_kiem,0,0,,Hold,Chờ Văn kiểm mẫu đối chứng f5 và f15 trước khi phát hành
-sequence_02,cam03,,chua_kiem,0,0,,Hold,Chờ Văn kiểm mẫu đối chứng f5 và f15 trước khi phát hành
-sequence_02,cam05,,chua_kiem,0,0,,Hold,Chờ Văn kiểm mẫu đối chứng f5 và f15 trước khi phát hành
-sequence_03,cam01,,chua_kiem,0,0,,Hold,Chờ Văn đối chiếu hướng T2 tại f6 và ID T4/T6 qua f11–12
-sequence_03,cam03,,chua_kiem,0,0,,Hold,Chờ Văn đối chiếu hướng T2 tại f6 và ID T4/T6 qua f11–12
-sequence_03,cam05,,chua_kiem,0,0,,Hold,Chờ Văn kiểm thời gian f0–9 và chênh lệch dưới 6 px
-sequence_04,cam01,,ok,2,0,LBL,Rework,"Sửa dài T5 (9.50 m -> ~4.5 m), xóa box ma T90 (f4–11) và tách/rà trùng T8-T10"
-sequence_04,cam03,,ok,0,0,LBL,Pass,"Không lệch calib/sync (1.79 vs 2.92 px); T5/T90/T8-T10 xử lý theo track"
-sequence_04,cam05,,ok,1,0,LBL,Rework,"Xác nhận T5 dài sai (9.50 m) trên cam05; sửa cuboid T5 rồi đo lại residual <= 6 px"
+sequence_01,cam01,,khong,1,0,LBL,Rework,"Chỉnh T3 f10–19 theo chiều dài cụm điểm 4,352 m. Kiểm mức đổi không quá 10%."
+sequence_01,cam03,8,khong,1,0,SNS,Rework,"Hiệu chuẩn cam03 f8–19, đo lại dưới 0,5 độ."
+sequence_01,cam05,,chua_kiem,0,0,,Hold,Kiểm lại ảnh cam05 sau khi sửa T3. Không đếm thêm cờ T3.
+sequence_02,cam01,,khong,0,0,,Release,Mẫu T2 f5 khớp. Rà riêng cặp T7/T9 trước khi phát hành hai track.
+sequence_02,cam03,,chua_kiem,0,0,,Hold,"T7/T9 cách nhau 2,21 m dọc làn tại f5. Kiểm hai quỹ đạo và phần bị che."
+sequence_02,cam05,,chua_kiem,0,0,,Hold,"T7/T9 cách nhau 4,05 m dọc làn tại f15. Xác minh ranh giới từng xe."
+sequence_03,cam01,,khong,2,0,LBL,Rework,"Rà hướng T2 f6–9 và nối lại T4 từ f12. Kiểm cùng T6, tốc độ bước ≤ 50 m/s."
+sequence_03,cam03,,khong,1,0,LBL,Rework,T6 đổi vị trí với T4 qua f11–12. Kiểm liên kết ID sau sửa.
+sequence_03,cam05,,co,1,0,PRC,Rework,Đối chiếu timestamp f0–9 và đo lại chênh lệch xe chạy với xe đỗ ≤ 6 px.
+sequence_04,cam01,,khong,1,0,MDL,Rework,Loại T90 f4–11 sau khi xác nhận không có xe. T5 được tính ở cam05.
+sequence_04,cam03,,chua_kiem,0,0,,Hold,Kiểm ảnh sau sửa T5 và T90. Chưa có lượt cam03 trong phiếu P3.
+sequence_04,cam05,,khong,1,0,LBL,Rework,"Chỉnh chiều dài T5 theo điểm LiDAR, kiểm trong khoảng 3–6 m. Rà riêng T8/T10 ở f10."

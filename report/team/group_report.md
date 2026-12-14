@@ -13,32 +13,20 @@ Giữ bộ ngưỡng ở [thresholds.yaml](../../ket-qua/thresholds.yaml): calib
 | Sequence | Số cờ | Kết quả đối chiếu | Hướng xử lý |
 | --- | ---: | --- | --- |
 | 01 | 2 | P1 xác nhận CVAT: calibration cam03 f8–19; size drift T3 f10–19 | Rework theo camera/track |
-| 02 | 0 | 3 mẫu ảnh offline trên cam01/03/05 không thấy bất thường; đo toàn sequence không phát sinh cờ | Đề nghị Release; Hold đến khi duyệt phương pháp hoặc kiểm CVAT |
-| 03 | 4 | Offline: cam05 moving_only f0–9; T2 yaw_flip f6–9; T4/T6 cùng tráo ID f11–12 | Đề nghị Rework; chờ kiểm CVAT, đặc biệt hướng đầu T2 |
+| 02 | 0 | CVAT Job 2, ba mẫu. T7/T9 chồng hình một phần và cách nhau 2,21 m dọc làn ở f5 | Release mẫu cam01, Hold riêng T7/T9 để rà |
+| 03 | 4 | CVAT Job 3 xác nhận cam05 moving_only f0–9, T2 yaw_flip f6–9, T4/T6 đổi ID qua f11–12 | Rework theo camera và track |
 | 04 | 2 | P3 xác nhận CVAT: T5 dài 9,50 m; T90 box ma f4–11 | Rework; rà thêm T8/T10 chồng lấn ngoài luật |
 
-[check_report.md](../../ket-qua/check_report.md) tách rõ 4 cờ có phiếu CVAT P1/P3 và 4 cờ có bằng chứng offline P2. Precision trên mẫu đối chiếu là 8/8; chưa phải precision xác nhận CVAT cho cả 8 cờ. Không có mẫu số lỗi chuẩn nên không báo recall. Hai cờ T4/T6 tương ứng một sự kiện tráo ID.
+[Bảng kiểm](../../ket-qua/check_report.md) ghi nhận 8/8 cờ đúng trong mẫu. T4 và T6 là hai cờ cho một sự kiện. Không có nhãn chuẩn để tính recall. Nhóm giữ riêng nghi vấn chồng lấn ngoài bộ luật.
 
 Đã ghép 5 lượt Minh, 11 lượt Văn và 5 lượt Vũ vào [audit_log.csv](../../ket-qua/audit_log.csv), tổng **21/30 lượt**, còn **9**. Phân bổ 01/02/03/04 = 5/3/8/5; không track nào quá 3, không sequence nào quá 10. Có 20 tuple ảnh khác nhau vì P1 ghi hai track trên cùng ảnh 01/f8/cam03; giữ 21 dòng nguồn và dự trù quỹ bảo thủ 21 lượt. Phiếu bàn giao của Văn: [PHIEU.csv](../../ket-qua/PHIEU.csv). Phiếu Vũ lưu riêng tại [vu_audit.csv](../../ket-qua/vu_audit.csv).
 
-## 3. Sequence 05
+## 3. Kiểm chứng và bàn giao
 
-Chưa chạy hold-out, chưa có `flags_holdout.csv`; không có kết quả nào để báo cáo. Thư mục sequence 05 được người dùng cung cấp nhưng không dùng trong phân tích này. Minh cần duyệt practice, khóa ngưỡng bằng tag `lock-d27`, rồi chạy đúng một lần. Văn cập nhật phần kết quả sau khi nhận tệp, không điền kết quả dự đoán thay dữ liệu đo.
+Văn kiểm 11 mẫu offline. Theo yêu cầu của Minh, AI kiểm chéo ảnh và cuboid qua CVAT local trên đúng 11 mẫu đó. Kết quả đo lại khớp van_measure.csv. Ảnh bị che một phần nên nhóm kiểm thêm vị trí hai tâm và góc yaw trong nhãn 3D. T2 đổi hướng 180° rồi quay lại, dù hình chiếu hộp đối xứng không thể hiện đầu xe.
 
-## 4. Quyết định và bàn giao
+[QC theo camera](../../ket-qua/qc6.csv) và [quyết định theo track](../../ket-qua/decision.md) ghi điều kiện kiểm lại. Mỗi cờ được tính một lần. Slide của Vũ là bản trước khi tổng hợp phần Văn, cần cập nhật khi có kết quả hold-out.
 
-Giữ quyết định chính thức trong [qc6.csv](../../ket-qua/qc6.csv) và [decision.md](../../ket-qua/decision.md) của Vũ: 02/03 còn Hold. Dữ liệu mới của P2 đủ để đề nghị các thay đổi sau sau khi duyệt:
+## 4. Sequence 05
 
-- 02: Release có phạm vi theo mẫu, sau khi chấp nhận offline hoặc kiểm trực tiếp CVAT.
-- 03 cam05 f0–9: xử lý đồng bộ (`PRC`/`SNS`), đo lại chênh lệch chạy–đỗ ≤6 px; chưa khẳng định độ trễ cụ thể.
-- 03 T2 f6–9: rà heading với f5 và f10, sửa hướng nhãn (`LBL`) sau khi xác nhận đầu xe.
-- 03 T4/T6: nối lại ID từ f12, đo lại toàn track để không còn bước >50 m/s. Hai cờ cùng một nguyên nhân.
-- 01/04: giữ Rework theo phiếu P1/P3; P3 rà riêng T8/T10 và xác nhận sau sửa.
-
-Minh nhận [flags_review.csv](../../ket-qua/flags_review.csv) để cập nhật 6 cờ còn trống trong flags_03/04; flags_01 đã có 2 cờ yes/yes, flags_02 chỉ có header đúng vì 0 cờ. Vũ nhận PHIEU/check_report để cập nhật QC6, decision và xuất lại present.pdf. PDF hiện tại chưa bao gồm kết quả offline mới của Văn hoặc hold-out; không dùng nó như bản cuối.
-
-Trước khóa còn hai điểm cần giải quyết: duyệt CVAT/phương pháp kiểm cho 02–03 (và phạm vi AI được Coach cho phép), ngoại lệ nhóm 3 người. `qc6.csv` có sẵn các giá trị `ok`, `calib_step`, `Pass` không thuộc enum bộ kiểm tra; Vũ cần chuẩn hóa thành `co/khong/chua_kiem` và `Release/Hold/Rework` khi chốt. Không sửa các tệp thuộc người khác để tạo trạng thái hoàn tất giả.
-
-## 5. Đóng góp và công cụ
-
-Văn tổng hợp đủ 10 lượt P1/P3 không mất nội dung, bổ sung 11 lượt offline có bảng đo, đối chiếu cả 4 cờ sequence 03 và ba camera sequence 02, hoàn thiện hai báo cáo và [báo cáo cá nhân](2A202603058_TranAnhVan.md). AI hỗ trợ tính toán và đọc ảnh thực hành theo yêu cầu người dùng; cần người học kiểm lại kết quả và xác nhận quy định Coach trước khi nộp. Không thực hiện nhánh B/C hay khai báo điểm cộng CVAT khi chưa có sản phẩm tương ứng.
+Chưa khóa ngưỡng và chưa chạy hold-out. Chỉ chạy một lần sau khi đẩy tag lock-d27. Báo cáo cá nhân lưu trong thư mục này.

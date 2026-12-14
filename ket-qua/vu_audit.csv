@@ -1,6 +1,6 @@
-seq,frame,track_id,cam,reviewer,reason,finding,correct,
-sequence_04,0,5,cam01,P3,Kiểm xe dài 9,5 m,Xe con bình thường (~4.5 m) nhưng cuboid bị kéo dài thừa ra 9.50 m (lỗi LBL),['yes']
-sequence_04,10,5,cam05,P3,Đối chiếu lớp xe,Xác nhận đúng lớp Car (không phải xe tải/buýt); cuboid dài 9.50 m là sai kích thước. Ngoài ra T8 và T10 chồng lấn trên cùng cụm point cloud xe con,yes,
-sequence_04,4,90,cam01,P3,Kiểm điểm đầu track,Cuboid xuất hiện tại f4 (#11 trên CVAT) không có điểm LiDAR và không có xe thật (box ma),yes,
-sequence_04,8,90,cam01,P3,Loại trừ che khuất,Track 7 tiến lên gần vùng che khuất nhưng xác nhận vị trí T90 vẫn là box ma trống trơn,yes,
-sequence_04,11,90,cam01,P3,Kiểm điểm cuối track,Kết thúc tại f11 với 0 điểm LiDAR và không có vật thể thật (lỗi MDL/LBL),yes,
+seq,frame,track_id,cam,reviewer,reason,finding,correct
+sequence_04,0,5,cam01,P3,"Kiểm xe dài 9,5 m",Xe con bình thường (~4.5 m) nhưng cuboid bị kéo dài thừa ra 9.50 m (lỗi LBL),yes
+sequence_04,10,5,cam05,P3,Đối chiếu lớp xe,Xác nhận đúng lớp Car (không phải xe tải/buýt); cuboid dài 9.50 m là sai kích thước. Ngoài ra T8 và T10 chồng lấn trên cùng cụm point cloud xe con,yes
+sequence_04,4,90,cam01,P3,Kiểm điểm đầu track,Cuboid xuất hiện tại f4 (#11 trên CVAT) không có điểm LiDAR và không có xe thật (box ma),yes
+sequence_04,8,90,cam01,P3,Loại trừ che khuất,Track 7 tiến lên gần vùng che khuất nhưng xác nhận vị trí T90 vẫn là box ma trống trơn,yes
+sequence_04,11,90,cam01,P3,Kiểm điểm cuối track,Kết thúc tại f11 với 0 điểm LiDAR và không có vật thể thật (lỗi MDL/LBL),yes
