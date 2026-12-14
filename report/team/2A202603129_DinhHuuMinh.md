@@ -4,6 +4,7 @@
 
 - Họ tên: Đinh Hữu Minh
 - MSSV: 2A202603129
+- Email: 26ai.minhdh3@vinuni.edu.vn
 - Bí danh & vai trò trong nhóm: P1 · CVAT 01 · T1, track_health, thresholds.yaml, flags, Git và hold-out
 
 ## 2. Phần việc của P1
@@ -34,7 +35,7 @@ Nếu chỉ nhìn T7 ở frame 8, sai số 23,64 px có thể gợi ý lệch đ
 - [Phiếu bàn giao P1](../../ket-qua/minh_audit.csv) ghi 5 lượt theo track. Precision trên mẫu sequence 01 là 1/1 cho calib_step và 1/1 cho size_drift. Khoảng lỗi do script xác định, ảnh chỉ được kiểm ở các mốc ghi trong phiếu.
 - Phép chiếu dùng day27_geometry.py để so 8 đỉnh cuboid với đường viền xe trên ảnh Job 1. Đối chứng độc lập bằng bước quay ngoại tham số và độ dài cụm điểm LiDAR. Độ dài này là khoảng phân vị 1–99% dọc trục xe trong cửa sổ cố định ±3,3 m quanh tâm, sau lọc mặt đường và giới hạn theo chiều rộng, chiều cao hộp.
 - Kiểm sau sửa bằng cách đo lại cam03 ở frame 8–19 với ngưỡng 0,5° và kiểm T3 ở frame 10–19 với mức thay đổi kích thước tối đa 10% so với ba frame đầu. Giữ nguyên dữ liệu gốc để nhóm đối chiếu.
-- Nhóm khóa ngưỡng tại lock-d27 và chạy sequence 05 một lần. Kết quả 8 lượt kiểm qua CVAT Job 4 xác nhận cam01 lệch từ f12 và T3/T8 tráo ID qua f14–15. Xem [nhật ký chung](../../ket-qua/audit_log.csv).
+- Nhóm khóa ngưỡng tại lock-d27 và chạy sequence 05 một lần. Kết quả 8 lượt kiểm qua CVAT Job 4 xác nhận cam01 lệch từ f12 và T3/T8 tráo ID qua f14–15. Xem [chi tiết theo track](../../ket-qua/audit_by_track.csv).
 
 ## 4. Exit ticket
 

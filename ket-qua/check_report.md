@@ -46,8 +46,19 @@ Sequence 01 cam03 từ f8: cả xe đỗ và xe chạy lệch (P1: T2 f8 15,79 p
 
 - P1: giữ nguyên 5 dòng `minh_audit.csv`.
 - P3: giữ nguyên nội dung 5 dòng PHIEU.csv được gửi, lưu thành `vu_audit.csv`; cột correct được giữ trong phiếu nguồn.
-- P2 ghi 11 mẫu ban đầu trong PHIEU.csv. Bước kiểm chéo dùng đúng 11 mẫu đó từ CVAT Job 2 và 3. Hình chiếu dùng cuboid từ CVAT và calibration của từng frame. Đã chạy lại van_evidence.py để kiểm van_measure.csv. Ảnh thực hành không đưa vào Git.
-- `audit_log.csv` dùng đúng 7 cột mẫu, nhập các phiếu một lần: 01=5, 02=3, 03=8, 04=5; trước hold-out đã dùng **21/30**. Mỗi track tối đa 3 lượt, mỗi sequence tối đa 10. 11 tuple ảnh P2 đều khác nhau. Riêng 01–04 có 20 tuple ảnh khác nhau: P1 ghi hai track T2/T7 trên cùng ảnh 01/f8/cam03; giữ đủ 5 dòng phiếu Minh theo yêu cầu và dự trù bảo thủ 21 lượt (không tự cộng thêm lượt cho ảnh xem lại); ảnh dựng/chụp và dữ liệu gốc chỉ nằm ngoài Git hoặc trong `local/`.
+- Phiếu P2 có 11 mẫu ban đầu và 6 ảnh ngữ cảnh. Bước kiểm chéo dùng đúng 11 mẫu đó từ CVAT Job 2 và 3. Hình chiếu dùng cuboid từ CVAT và calibration của từng frame. Đã chạy lại van_evidence.py để kiểm van_measure.csv. Ảnh thực hành không đưa vào Git.
+Mỗi bộ sequence, frame và camera chỉ tính một lần theo README. [Nhật ký](audit_log.csv) có 32 ảnh khác nhau, gồm 26 ảnh kiểm chi tiết và 6 ảnh ngữ cảnh thu nhỏ. Nếu tính cả ảnh thu nhỏ, nhóm vượt 2 lượt so với ngân sách 30. Nếu Coach miễn 6 ảnh này, nhóm dùng 26/30 lượt. Nhóm chưa ghi nhận ngoại lệ cho ảnh thu nhỏ.
+
+| Sequence | Kiểm chi tiết | Ảnh thu nhỏ mới | Tổng ảnh | Dòng theo track |
+|---|---:|---:|---:|---:|
+| 01 | 4 | 0 | 4 | 5 |
+| 02 | 3 | 4 | 7 | 7 |
+| 03 | 8 | 2 | 10 | 10 |
+| 04 | 5 | 0 | 5 | 5 |
+| 05 | 6 | 0 | 6 | 8 |
+| Tổng | 26 | 6 | 32 | 35 |
+
+[Chi tiết theo track](audit_by_track.csv) giữ cả 35 quan sát. Ba ảnh có hai track gồm 01/f8/cam03 và 05/f11–12/cam01. Trong nhật ký theo ảnh, cột track_id ghi track đầu tiên, còn reason và finding ghi cả hai. Tối đa 3 lượt cho mỗi track trong một sequence và 10 lượt cho mỗi sequence. Lượt làm quen 01/f0 không tính theo đề.
 - Với T2, kiểm thêm yaw trong annotation. Với T4/T6, kiểm vị trí hai tâm tại f11 và f12. Các phiếu nguồn giữ nguyên người phụ trách, không ghi nhận Văn trực tiếp thao tác CVAT.
 
 ## 6. Đối chiếu [sequence 05](flags_holdout.csv) sau khi khóa ngưỡng
@@ -56,4 +67,4 @@ Nhóm xác nhận **3/3 cờ**, tương ứng **hai sự cố**. Trên cam01, t�
 
 Trên cam05, xe vàng xanh giữ vị trí gần như cố định nhưng đổi từ T3 sang T8. Trên cam03, xe tím dịch khoảng 0,65 m và đổi từ T8 sang T3. Đây là một lần tráo ID (LBL) tại f14–15. Đề xuất nối lại ID từ f15.
 
-Ảnh và cuboid từ CVAT Job 4 được đối chiếu với tâm 3D và điểm LiDAR. Các mốc quan sát là f11, f12, f14 và f15. Khoảng cảnh báo lấy từ lần chạy duy nhất tại commit 6b4fd0e. Nhóm giữ nguyên tệp kết quả gốc, ghi xác nhận vào nhật ký và QC6. Tám lượt theo track trên sáu ảnh đưa tổng số lên **29/30**, còn một lượt.
+Ảnh và cuboid từ CVAT Job 4 được đối chiếu với tâm 3D và điểm LiDAR. Các mốc quan sát là f11, f12, f14 và f15. Khoảng cảnh báo lấy từ lần chạy duy nhất tại commit 6b4fd0e. Nhóm giữ nguyên tệp kết quả gốc, ghi xác nhận vào nhật ký và QC6. Tám quan sát trên sáu ảnh đã tính trong bảng ngân sách ở mục 5.

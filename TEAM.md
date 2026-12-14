@@ -6,9 +6,9 @@ Nhóm 3 người đã được Coach cho phép theo xác nhận của Minh. Bộ
 
 | STT | Họ tên | MSSV | Email | Bí danh | Sequence CVAT | Tệp và công việc phụ trách |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Đinh Hữu Minh | 2A202603129 | | P1 | 01 | T1, track_health, thresholds.yaml, flags, Git và hold-out |
+| 1 | Đinh Hữu Minh | 2A202603129 | 26ai.minhdh3@vinuni.edu.vn | P1 | 01 | T1, track_health, thresholds.yaml, flags, Git và hold-out |
 | 2 | Trần Anh Văn | 2A202603058 | 26ai.vanta3@vinuni.edu.vn | P2 | 02, 03 | audit_log.csv, check_report.md và group_report.md |
-| 3 | Tạ Xuân Anh Vũ | 2A202603173 | | P3 | 04 | qc6.csv, decision.md và present.pdf |
+| 3 | Tạ Xuân Anh Vũ | 2A202603173 | 26ai.vutxa@vinuni.edu.vn | P3 | 04 | qc6.csv, decision.md và present.pdf |
 
 ## Làm song song
 
@@ -26,4 +26,4 @@ Trên cam01, hai track đều có điểm LiDAR bên trong cuboid và sai số t
 
 Trên ảnh cam01 của Job 1, hình chiếu T1 bám sát đường viền xe đỏ. T7 màu xanh bị xe tím che một phần, nhưng mép trái và phần nóc còn nhìn thấy khớp hình chiếu. Ở phần quan sát được, ảnh, cuboid và LiDAR nhất quán. Đây là lượt làm quen miễn phí. Xem [bảng đo](ket-qua/minh_measure.csv).
 
-[Phiếu P1](ket-qua/minh_audit.csv) ghi 5 lượt tính vào ngân sách để Văn tổng hợp một lần vào nhật ký chung.
+[Phiếu P1](ket-qua/minh_audit.csv) ghi 5 quan sát trên 4 ảnh. [Biên bản P2 và ngân sách ảnh](ket-qua/cvat_review.md) ghi rõ phần kiểm bổ sung và cách loại lượt xem trùng.

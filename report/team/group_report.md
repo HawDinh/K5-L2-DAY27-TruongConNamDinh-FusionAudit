@@ -19,7 +19,7 @@ Giữ bộ ngưỡng ở [thresholds.yaml](../../ket-qua/thresholds.yaml): calib
 
 [Bảng kiểm](../../ket-qua/check_report.md) ghi nhận 8/8 cờ đúng trong mẫu. T4 và T6 là hai cờ cho một sự kiện. Không có nhãn chuẩn để tính recall. Nhóm giữ riêng nghi vấn chồng lấn ngoài bộ luật.
 
-Đã ghép 5 lượt Minh, 11 lượt Văn và 5 lượt Vũ vào [audit_log.csv](../../ket-qua/audit_log.csv), tổng **21/30 lượt trước hold-out**. Phân bổ 01/02/03/04 = 5/3/8/5; không track nào quá 3, không sequence nào quá 10. Có 20 tuple ảnh khác nhau vì P1 ghi hai track trên cùng ảnh 01/f8/cam03; giữ 21 dòng nguồn và dự trù quỹ bảo thủ 21 lượt. Phiếu bàn giao của Văn: [PHIEU.csv](../../ket-qua/PHIEU.csv). Phiếu Vũ lưu riêng tại [vu_audit.csv](../../ket-qua/vu_audit.csv).
+[Nhật ký chung](../../ket-qua/audit_log.csv) ghi 32 ảnh khác nhau, gồm 26 ảnh kiểm chi tiết và 6 ảnh ngữ cảnh thu nhỏ. Tính đủ thì vượt 2 lượt. Nếu Coach miễn ảnh thu nhỏ, số lượt là 26/30. Xem [bảng đối chiếu](../../ket-qua/cvat_review.md) và [35 quan sát theo track](../../ket-qua/audit_by_track.csv).
 
 ## 3. Kiểm chứng và bàn giao
 
@@ -41,6 +41,6 @@ Nhóm xác nhận **3/3 cờ**, tương ứng **hai sự cố**. Trên cam01, t�
 
 Trên cam05, xe vàng xanh giữ vị trí gần như cố định nhưng đổi từ T3 sang T8. Trên cam03, xe tím dịch khoảng 0,65 m và đổi từ T8 sang T3. Đây là một lần tráo ID (LBL) tại f14–15. Đề xuất nối lại ID từ f15.
 
-Ảnh và cuboid từ CVAT Job 4 được đối chiếu với tâm 3D và điểm LiDAR. Các mốc quan sát là f11, f12, f14 và f15. Khoảng cảnh báo lấy từ lần chạy duy nhất tại commit 6b4fd0e. Nhóm giữ nguyên tệp kết quả gốc, ghi xác nhận vào nhật ký và QC6. Tám lượt theo track trên sáu ảnh đưa tổng số lên **29/30**, còn một lượt.
+Ảnh và cuboid từ CVAT Job 4 được đối chiếu với tâm 3D và điểm LiDAR. Các mốc quan sát là f11, f12, f14 và f15. Khoảng cảnh báo lấy từ lần chạy duy nhất tại commit 6b4fd0e. Nhóm giữ nguyên tệp kết quả gốc, ghi xác nhận vào nhật ký và QC6. Sequence 05 có 8 quan sát trên 6 ảnh.
 
 Nhóm trực tiếp kiểm tra các cờ cảnh báo trên CVAT 3D, đối chiếu hình chiếu cuboid với ảnh camera và cụm điểm LiDAR. Các thành viên so sánh những frame trước và sau thời điểm phát sinh bất thường, kiểm tra tính liên tục của track ID, kích thước và hướng đối tượng. Kết quả được tổng hợp vào nhật ký kiểm định và phân loại nguyên nhân dựa trên số liệu đo được.

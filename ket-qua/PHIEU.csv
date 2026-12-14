@@ -1,12 +1,18 @@
 seq,frame,track_id,cam,reviewer,reason,finding,correct
-sequence_02,5,2,cam01,P2,[Offline] Mẫu đối chứng xe đỗ cam01,T2 bám xe màu cam trong phần nhìn thấy; residual 3.765 px; 356 điểm trong hộp. Không thấy lỗi ở mẫu này.,yes
-sequence_02,5,7,cam03,P2,[Offline] Mẫu đối chứng xe chạy cam03,T7 bám xe tím; residual 4.756 px; 589 điểm. Không thấy lệch đồng bộ ở mẫu này.,yes
-sequence_02,15,9,cam05,P2,[Offline] Mẫu đối chứng cuối sequence cam05,T9 bám xe vàng; residual 2.135 px; 479 điểm. Không thấy lỗi ở mẫu này.,yes
-sequence_03,0,1,cam05,P2,[Offline] Đối chứng xe đỗ khi nghi đồng bộ cam05,T1 xe đỗ bám xe đỏ; residual 3.859 px; 361 điểm. Trung vị xe đỗ cam05 f0-9 là 1.93 px.,yes
-sequence_03,1,10,cam05,P2,[Offline] Kiểm xe chạy khi nghi đồng bộ cam05,"T10 xe chạy lệch hình chiếu trên ảnh; residual 71.143 px; 392 điểm. Trung vị xe chạy cam05 f0-9 là 12.48 px; chênh theo frame 9.7 px > 6.0 px, xác nhận moving_only; nghi đồng bộ PRC/SNS.",yes
-sequence_03,5,2,cam01,P2,[Offline] Mốc heading trước yaw_flip,T2 yaw=-180 độ; residual 5.515 px; 385 điểm. Mốc trước lỗi; xe đỗ có tốc độ trung vị 0.483 m/s.,yes
-sequence_03,6,2,cam01,P2,[Offline] Kiểm heading tại đầu yaw_flip,T2 yaw=0 độ tại f6; residual 5.182 px; 383 điểm. Tâm gần như giữ nguyên nhưng heading đổi 180 độ; yaw_flip đúng về bất liên tục hướng nhãn.,yes
-sequence_03,10,2,cam01,P2,[Offline] Kiểm heading sau yaw_flip,T2 trở lại yaw=-180 độ tại f10; residual 2.435 px; 359 điểm. Khoảng bất thường f6-9. Hộp đối xứng 180 độ nên residual thấp không bác bỏ lỗi hướng; cần CVAT xác nhận hướng đầu xe.,yes
-sequence_03,11,4,cam01,P2,[Offline] Mốc vị trí ID trước bước nhảy,T4 ở x=23.0302 y=5.3800 m; residual 3.326 px; 348 điểm. T6 cùng frame ở x=31.5363 y=5.3339 m.,yes
-sequence_03,12,4,cam01,P2,[Offline] Kiểm vị trí ID sau bước nhảy,"T4 sang x=31.4759 y=5.3237 m trong 0.1 s (~84.46 m/s); T6 sang x=23.0919 m (~84.44 m/s). Hai vị trí đổi ID; hình xe và hộp vẫn khớp, xác nhận cả hai implied_speed (LBL).",yes
-sequence_03,11,6,cam03,P2,[Offline] Đối chứng ID còn lại trên camera khác,"T6 trước bước nhảy ở x=31.5363 y=5.3339 m; residual 2.355 px; 354 điểm. Đối chiếu dữ liệu f12 cho thấy chuyển về vị trí cũ T4; đây là tráo ID, không phải hai xe cùng tăng tốc.",yes
+sequence_02,5,2,cam01,P2,[CVAT online + số đo gốc] Mẫu đối chứng xe đỗ cam01,T2 bám xe màu cam trong phần nhìn thấy; residual 3.765 px; 356 điểm trong hộp. Không thấy lỗi ở mẫu này.,yes
+sequence_02,5,7,cam03,P2,[CVAT online + số đo gốc] Mẫu đối chứng xe chạy cam03,T7 bám xe tím; residual 4.756 px; 589 điểm. Không thấy lệch đồng bộ ở mẫu này.,yes
+sequence_02,15,9,cam05,P2,[CVAT online + số đo gốc] Mẫu đối chứng cuối sequence cam05,T9 bám xe vàng; residual 2.135 px; 479 điểm. Không thấy lỗi ở mẫu này.,yes
+sequence_03,0,1,cam05,P2,[CVAT online + số đo gốc] Đối chứng xe đỗ khi nghi đồng bộ cam05,T1 xe đỗ bám xe đỏ; residual 3.859 px; 361 điểm. Trung vị xe đỗ cam05 f0-9 là 1.93 px.,yes
+sequence_03,1,10,cam05,P2,[CVAT online + số đo gốc] Kiểm xe chạy khi nghi đồng bộ cam05,"T10 xe chạy lệch hình chiếu trên ảnh; residual 71.143 px; 392 điểm. Trung vị xe chạy cam05 f0-9 là 12.48 px; chênh theo frame 9.7 px > 6.0 px, xác nhận moving_only; nghi đồng bộ PRC/SNS.",yes
+sequence_03,5,2,cam01,P2,[CVAT online + số đo gốc] Mốc heading trước yaw_flip,T2 yaw=-180 độ; residual 5.515 px; 385 điểm. Mốc trước lỗi; xe đỗ có tốc độ trung vị 0.483 m/s.,yes
+sequence_03,6,2,cam01,P2,[CVAT online + số đo gốc] Kiểm heading tại đầu yaw_flip,T2 yaw=0 độ tại f6; residual 5.182 px; 383 điểm. Tâm gần như giữ nguyên nhưng heading đổi 180 độ; yaw_flip đúng về bất liên tục hướng nhãn.,yes
+sequence_03,10,2,cam01,P2,[CVAT online + số đo gốc] Kiểm heading sau yaw_flip,"T2 trở lại yaw=-180 độ tại f10; residual 2.435 px; 359 điểm. Khoảng bất thường f6-9. Hộp đối xứng 180 độ nên residual thấp không bác bỏ lỗi hướng; đã đối chiếu CVAT f5/f6/f10, xác nhận bước nhảy nhãn; ảnh mô phỏng đối xứng chưa xác định hướng đầu xe tuyệt đối.",yes
+sequence_03,11,4,cam01,P2,[CVAT online + số đo gốc] Mốc vị trí ID trước bước nhảy,T4 ở x=23.0302 y=5.3800 m; residual 3.326 px; 348 điểm. T6 cùng frame ở x=31.5363 y=5.3339 m.,yes
+sequence_03,12,4,cam01,P2,[CVAT online + số đo gốc] Kiểm vị trí ID sau bước nhảy,"T4 sang x=31.4759 y=5.3237 m trong 0.1 s (~84.46 m/s); T6 sang x=23.0919 m (~84.44 m/s). Hai vị trí đổi ID; hình xe và hộp vẫn khớp, xác nhận cả hai implied_speed (LBL).",yes
+sequence_03,11,6,cam03,P2,[Offline] Đối chứng ID còn lại trên camera khác,"[Số đo và ảnh offline bổ sung; tráo ID đã đối chiếu CVAT cam01 f11–12] T6 trước bước nhảy ở x=31.5363 y=5.3339 m; residual 2.355 px; 354 điểm. Đối chiếu dữ liệu f12 cho thấy chuyển về vị trí cũ T4; đây là tráo ID, không phải hai xe cùng tăng tốc.",yes
+sequence_02,0,4,cam01,P2,[CVAT online] Tổng quan khi mở job 3D,"Ảnh ngữ cảnh thu nhỏ cam01, có xe đỗ và xe chạy; không thấy sai lệch lớn. Không thay thế mẫu phóng lớn f5.",
+sequence_02,0,5,cam03,P2,[CVAT online] Tổng quan khi mở job 3D,Ảnh ngữ cảnh thu nhỏ cam03; không thấy sai lệch lớn. Đã kiểm lại xe chạy ở f5/cam03.,
+sequence_02,0,1,cam05,P2,[CVAT online] Tổng quan khi mở job 3D,Ảnh ngữ cảnh thu nhỏ cam05; không thấy sai lệch lớn. Đã kiểm lại mẫu phóng lớn ở f15/cam05.,
+sequence_02,5,9,cam05,P2,[CVAT online] Ảnh ngữ cảnh khi đổi cửa sổ camera,Cam05 f5 được hiển thị trong bố cục ba camera; chưa thấy bất thường tổng thể. Mẫu chính T9 là f15/cam05; không thêm kết luận cờ từ ảnh thu nhỏ này.,
+sequence_03,0,4,cam01,P2,[CVAT online] Ảnh ngữ cảnh khi mở job 3D,"Cam01 f0 hiển thị trong bố cục ba camera, mốc trước sự kiện tráo ID. Kết luận T4/T6 dựa vào f11–12 và số đo, không chỉ ảnh thu nhỏ.",
+sequence_03,0,6,cam03,P2,[CVAT online] Ảnh ngữ cảnh khi mở job 3D,"Cam03 f0 hiển thị trong bố cục ba camera, mốc trước sự kiện tráo ID. Không kết luận hướng T2 từ ảnh ngữ cảnh này.",
