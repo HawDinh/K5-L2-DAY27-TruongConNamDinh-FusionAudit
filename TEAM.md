@@ -1,39 +1,27 @@
-# Team · Day 27
+# Day 27 · TruongConNamDinh
 
-## Thông tin nhóm
+K5 / L2 · Nhánh A · [K5-L2-DAY27-TruongConNamDinh-FusionAudit](https://github.com/HawDinh/K5-L2-DAY27-TruongConNamDinh-FusionAudit)
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
-- Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+Nhóm 3 người đã được Coach cho phép theo xác nhận của Minh. Bộ kiểm tra gốc labkit yêu cầu tối thiểu 4 MSSV.
 
-## Thành viên
+| STT | Họ tên | MSSV | Email | Bí danh | Sequence CVAT | Tệp và công việc phụ trách |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Đinh Hữu Minh | 2A202603129 | | P1 | 01 | T1, track_health, thresholds.yaml, flags, Git và hold-out |
+| 2 | Trần Anh Văn | 2A202603058 | | P2 | 02, 03 | audit_log.csv, check_report.md và group_report.md |
+| 3 | Tạ Xuân Anh Vũ | 2A202603173 | | P3 | 04 | qc6.csv, decision.md và present.pdf |
 
-Điền đầy đủ thành viên (4–5 người). Dùng cột `Bí danh` (`P1` … `P5`) khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
+## Làm song song
 
-| STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
-| --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | ...    | ...  | ...   | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
-|   2 | ...    | ...  | ...   | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
-|   3 | ...    | ...  | ...   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
-|   4 | ...    | ...  | ...   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
+1. Mỗi người tạo task trên máy mình theo bảng. Minh đo cả 4 sequence, Văn chuẩn bị bảng precision theo luật, Vũ dựng bảng QC và khung 5 slide. Mỗi người chỉ sửa báo cáo cá nhân của mình và các tệp được phân công.
+2. Sau khi Minh xuất cờ, Văn chọn ít nhất 3 cờ mỗi luật hoặc tất cả nếu ít hơn. Dự kiến 5, 3, 8, 5 lượt cho 01–04, giữ 9 lượt cho hold-out. Văn duyệt điều chuyển trong giới hạn 10 lượt/sequence, 3 lượt/track và 30 lượt toàn nhóm.
+3. Chủ task gửi Văn seq, frame, track_id, cam, reviewer, reason, finding và kết luận đúng/sai. Chỉ Văn ghi audit_log.csv. Chỉ Minh cập nhật checked và correct. Vũ nhận số liệu để chốt QC theo camera và sequence.
+4. Minh kiểm tra checkpoint flags và đẩy tag lock-d27 trước khi chạy sequence_05 đúng một lần. Văn và Vũ cập nhật báo cáo và slide, mỗi người hoàn thiện exit ticket rồi tự nộp URL sau khi kiểm tra submit.
 
-*(Nếu nhóm 5 người, thêm dòng `5` với bí danh `P5`, vai trò `Điều phối (giữ giờ, 5 slide)`.)*
+## Ghi nhận T1 · Sequence 01, frame 0
 
-Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
+Trên cam01, hai track đều có điểm LiDAR bên trong cuboid và sai số tâm dưới 1 px so với detection 2D gần nhất.
 
-## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
+- Track 1 (xe đỗ) có tốc độ trung vị 0,58 m/s, 371 điểm LiDAR sau lọc mặt đường và sai số tâm 0,96 px.
+- Track 7 (xe chạy) có tốc độ trung vị 13,05 m/s, 380 điểm LiDAR sau lọc mặt đường và sai số tâm 0,78 px.
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
-
-## Cá nhân
-
-Mỗi thành viên tạo một báo cáo riêng trong `report/team/` theo dạng:
-
-```text
-report/team/MSSV_HoTen.md
-```
-
-Ví dụ: `report/team/2A20260001_NguyenVanAn.md`.
+[Phép đo của Minh](ket-qua/minh_measure.csv) đối chiếu số liệu. Minh còn cần xác nhận trực tiếp trên ảnh CVAT ở frame 0 xem đường viền cuboid có khớp với xe hay không. Lượt làm quen này không tính vào quỹ.
