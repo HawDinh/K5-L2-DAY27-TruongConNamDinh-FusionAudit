@@ -7,7 +7,7 @@ Nhóm 3 người đã được Coach cho phép theo xác nhận của Minh. Bộ
 | STT | Họ tên | MSSV | Email | Bí danh | Sequence CVAT | Tệp và công việc phụ trách |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Đinh Hữu Minh | 2A202603129 | | P1 | 01 | T1, track_health, thresholds.yaml, flags, Git và hold-out |
-| 2 | Trần Anh Văn | 2A202603058 | | P2 | 02, 03 | audit_log.csv, check_report.md và group_report.md |
+| 2 | Trần Anh Văn | 2A202603058 | 26ai.vanta3@vinuni.edu.vn | P2 | 02, 03 | audit_log.csv, check_report.md và group_report.md |
 | 3 | Tạ Xuân Anh Vũ | 2A202603173 | | P3 | 04 | qc6.csv, decision.md và present.pdf |
 
 ## Làm song song
